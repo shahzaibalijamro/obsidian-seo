@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
-import { SITE_URL, getCanonicalUrl } from '@/lib/seo';
+import { getCanonicalUrl } from '@/lib/seo';
 import { client } from '../../sanity/lib/client';
-import { allPostsQuery, postsByLocaleQuery } from '../../sanity/lib/queries';
+import { sitemapPostsQuery } from '../../sanity/lib/queries';
 import { groq } from 'next-sanity';
 import { remainingServices } from '@/data/remaining-services';
 import { industryPages } from '@/data/industries';
@@ -27,6 +27,9 @@ const authorsWithPostsQuery = groq`*[_type == "author" && isActive == true && co
   "slug": slug.current,
   _updatedAt
 }`;
+
+// Revalidate sitemap at most once every 60 seconds (matches blog ISR config)
+export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const currentDate = new Date();
@@ -95,30 +98,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 7. Blog Posts from Sanity (English and Arabic posts)
   let blogRoutes: MetadataRoute.Sitemap = [];
   try {
-    const enPosts = await client.fetch(allPostsQuery);
-    if (Array.isArray(enPosts)) {
-      const enRoutes = enPosts
+    const posts = await client.fetch(sitemapPostsQuery, {}, { next: { revalidate: 60 } });
+    if (Array.isArray(posts)) {
+      blogRoutes = posts
         .filter((post: any) => post?.slug)
         .map((post: any) => ({
-          url: getCanonicalUrl(`/blogs/${post.slug}`),
-          lastModified: post.publishedAt ? new Date(post.publishedAt) : currentDate,
+          url: getCanonicalUrl(`${post.language === 'ar' ? '/ar' : ''}/blogs/${post.slug}`),
+          lastModified: post._updatedAt
+            ? new Date(post._updatedAt)
+            : post.publishedAt
+              ? new Date(post.publishedAt)
+              : currentDate,
           changeFrequency: 'monthly' as const,
           priority: 0.7,
         }));
-      blogRoutes.push(...enRoutes);
-    }
-
-    const arPosts = await client.fetch(postsByLocaleQuery, { locale: 'ar' });
-    if (Array.isArray(arPosts)) {
-      const arRoutes = arPosts
-        .filter((post: any) => post?.slug)
-        .map((post: any) => ({
-          url: getCanonicalUrl(`/ar/blogs/${post.slug}`),
-          lastModified: post.publishedAt ? new Date(post.publishedAt) : currentDate,
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        }));
-      blogRoutes.push(...arRoutes);
     }
   } catch (error) {
     console.error('Failed to fetch blog posts for sitemap:', error);
@@ -127,7 +120,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 8. Authors from Sanity (only active authors with at least one published post)
   let authorRoutes: MetadataRoute.Sitemap = [];
   try {
-    const authors = await client.fetch(authorsWithPostsQuery);
+    const authors = await client.fetch(authorsWithPostsQuery, {}, { next: { revalidate: 60 } });
     if (Array.isArray(authors)) {
       authorRoutes = authors
         .filter((author: any) => author?.slug)

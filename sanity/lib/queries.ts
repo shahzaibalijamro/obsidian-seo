@@ -37,7 +37,15 @@ export const postsByLocaleQuery = groq`*[_type == "post" && (language == $locale
   language
 }`;
 
-// Get a single blog post by slug (backward compatible)
+// Lightweight query specifically for dynamic sitemap generation
+export const sitemapPostsQuery = groq`*[_type == "post" && defined(slug.current)] | order(publishedAt desc) {
+  "slug": slug.current,
+  publishedAt,
+  _updatedAt,
+  language
+}`;
+
+// Get a single blog post by slug
 export const postBySlugQuery = groq`*[_type == "post" && slug.current == $slug][0] {
   _id,
   title,
@@ -54,8 +62,10 @@ export const postBySlugQuery = groq`*[_type == "post" && slug.current == $slug][
   "mainImage": mainImage,
   excerpt,
   publishedAt,
+  _updatedAt,
   estimatedReadTime,
   seoMetadata,
+  faqs,
   "translatedSlug": coalesce(
     *[_type == "post" && _id == ^.translationOf._ref][0].slug.current,
     *[_type == "post" && translationOf._ref == ^._id][0].slug.current
