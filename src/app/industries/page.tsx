@@ -9,6 +9,11 @@ export const metadata: Metadata = {
     description: "Explore digital marketing, content, automation, and development services for seventeen industries in Saudi Arabia.",
     alternates: {
         canonical: getCanonicalUrl("/industries"),
+        languages: {
+            en: getCanonicalUrl("/industries"),
+            ar: getCanonicalUrl("/ar/industries"),
+            "x-default": getCanonicalUrl("/industries"),
+        },
     },
 };
 

@@ -7,6 +7,11 @@ export const metadata: Metadata = {
     description: "Read Nawa Digital's Privacy Policy and data governance protocols.",
     alternates: {
         canonical: getCanonicalUrl("/privacy"),
+        languages: {
+            en: getCanonicalUrl("/privacy"),
+            ar: getCanonicalUrl("/ar/privacy"),
+            "x-default": getCanonicalUrl("/privacy"),
+        },
     },
 };
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Montserrat, Inter } from "next/font/google";
+import { headers } from "next/headers";
+import { Montserrat, Inter, Cairo } from "next/font/google";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -13,6 +14,12 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const cairo = Cairo({
+  variable: "--font-cairo",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
 import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -23,15 +30,20 @@ export const metadata: Metadata = {
 
 import GlobalLayoutWrapper from "./GlobalLayoutWrapper";
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const headersList = await headers();
+  const locale = headersList.get("x-locale") || "en";
+  const isArabic = locale === "ar";
+
   return (
     <html
-      lang="en"
-      className={`scroll-smooth ${montserrat.variable} ${inter.variable}`}
+      lang={isArabic ? "ar" : "en"}
+      dir={isArabic ? "rtl" : "ltr"}
+      className={`scroll-smooth ${montserrat.variable} ${inter.variable} ${cairo.variable}`}
       data-scroll-behavior="smooth"
     >
       <head>

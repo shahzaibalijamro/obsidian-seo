@@ -7,6 +7,11 @@ export const metadata: Metadata = {
     description: "Read the governing terms and service conditions for engaging with Nawa Digital.",
     alternates: {
         canonical: getCanonicalUrl("/terms"),
+        languages: {
+            en: getCanonicalUrl("/terms"),
+            ar: getCanonicalUrl("/ar/terms"),
+            "x-default": getCanonicalUrl("/terms"),
+        },
     },
 };
 

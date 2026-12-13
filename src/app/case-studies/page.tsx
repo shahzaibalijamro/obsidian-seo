@@ -7,6 +7,11 @@ export const metadata: Metadata = {
   description: "Explore how we've helped industry leaders achieve technical precision and market dominance through data-driven digital strategies.",
   alternates: {
     canonical: getCanonicalUrl("/case-studies"),
+    languages: {
+      en: getCanonicalUrl("/case-studies"),
+      ar: getCanonicalUrl("/ar/case-studies"),
+      "x-default": getCanonicalUrl("/case-studies"),
+    },
   },
 };
 

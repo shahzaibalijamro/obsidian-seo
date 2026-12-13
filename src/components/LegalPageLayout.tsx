@@ -11,6 +11,7 @@ interface LegalPageLayoutProps {
     description: string;
     lastUpdated: string;
     directoryLinks: DirectoryLink[];
+    directoryTitle?: string;
     children: ReactNode;
 }
 
@@ -19,6 +20,7 @@ export default function LegalPageLayout({
     description,
     lastUpdated,
     directoryLinks,
+    directoryTitle = "Directory",
     children
 }: LegalPageLayoutProps) {
     const [activeSection, setActiveSection] = useState(directoryLinks[0]?.id || "");
@@ -64,12 +66,12 @@ export default function LegalPageLayout({
                     
                     {/* Directory Sidebar (Sticky) */}
                     <aside className="md:col-span-3 hidden md:block sticky top-32 glass-panel rounded-xl p-8 h-max">
-                        <h3 className="font-headline-md text-headline-md text-on-surface mb-6 pb-4 border-b border-line">Directory</h3>
+                        <h3 className="font-headline-md text-headline-md text-on-surface mb-6 pb-4 border-b border-line">{directoryTitle}</h3>
                         <nav className="flex flex-col gap-4">
                             {directoryLinks.map((link) => (
                                 <a 
                                     key={link.id}
-                                    className={`font-label-md text-label-md hover:text-primary transition-colors pl-4 border-l-2 ${activeSection === link.id ? 'text-primary border-primary' : 'text-on-surface-variant border-transparent'}`} 
+                                    className={`font-label-md text-label-md hover:text-primary transition-colors ps-4 border-s-2 ${activeSection === link.id ? 'text-primary border-primary' : 'text-on-surface-variant border-transparent'}`} 
                                     href={`#${link.id}`}
                                 >
                                     {link.label}

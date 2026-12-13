@@ -12,6 +12,27 @@ export const post = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'language',
+      title: 'Language',
+      type: 'string',
+      initialValue: 'en',
+      options: {
+        list: [
+          { title: 'English', value: 'en' },
+          { title: 'Arabic (العربية)', value: 'ar' },
+        ],
+        layout: 'radio',
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'translationOf',
+      title: 'Translation Of (Sibling Post)',
+      type: 'reference',
+      to: [{ type: 'post' }],
+      description: 'Link this post to its English or Arabic counterpart to enable language switching on the website.',
+    }),
+    defineField({
       name: 'slug',
       title: 'Slug',
       type: 'slug',
@@ -110,10 +131,12 @@ export const post = defineType({
       title: 'title',
       author: 'author.name',
       media: 'mainImage',
+      language: 'language',
     },
     prepare(selection) {
-      const { author } = selection;
-      return { ...selection, subtitle: author && `by ${author}` };
+      const { author, language } = selection;
+      const langBadge = language === 'ar' ? '🇸🇦 [AR]' : '🇬🇧 [EN]';
+      return { ...selection, subtitle: `${langBadge} ${author ? `by ${author}` : ''}` };
     },
   },
 });

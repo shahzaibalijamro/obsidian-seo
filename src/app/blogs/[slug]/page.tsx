@@ -16,15 +16,22 @@ interface PageProps {
 export const revalidate = 60; // Revalidate every 60 seconds
 
 export async function generateStaticParams() {
-  const posts = await client.fetch(allPostsQuery);
-  return posts.map((post: any) => ({
-    slug: post.slug,
-  }));
+  try {
+    const posts = await client.fetch(allPostsQuery);
+    return Array.isArray(posts) ? posts.map((post: any) => ({ slug: post.slug })) : [];
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const blog = await client.fetch(postBySlugQuery, { slug });
+  let blog: any = null;
+  try {
+    blog = await client.fetch(postBySlugQuery, { slug });
+  } catch {
+    return {};
+  }
 
   if (!blog) {
     return {};
@@ -32,12 +39,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const title = blog.seoMetadata?.metaTitle || `${blog.title} | Nawa Digital`;
   const description = blog.seoMetadata?.metaDescription || blog.excerpt || "Nawa Digital Insights & Blog";
+  const arSlug = blog.translatedSlug;
 
   return {
     title,
     description,
     alternates: {
       canonical: getCanonicalUrl(`/blogs/${slug}`),
+      languages: {
+        en: getCanonicalUrl(`/blogs/${slug}`),
+        ...(arSlug && { ar: getCanonicalUrl(`/ar/blogs/${arSlug}`) }),
+        "x-default": getCanonicalUrl(`/blogs/${slug}`),
+      },
     },
   };
 }
@@ -73,7 +86,7 @@ const ptComponents = {
     h2: ({ children }: any) => <h2 className="font-headline-lg text-headline-lg text-on-surface mt-12 mb-6">{children}</h2>,
     h3: ({ children }: any) => <h3 className="font-headline-md text-headline-md text-on-surface mt-8 mb-4">{children}</h3>,
     blockquote: ({ children }: any) => (
-      <blockquote className="my-16 py-8 pl-8 border-l-4 border-primary bg-surface-container-low rounded-r-lg">
+      <blockquote className="my-16 py-8 ps-8 border-s-4 border-primary bg-surface-container-low rounded-e-lg">
         <p className="font-headline-md text-headline-md text-on-surface italic m-0">
           {children}
         </p>
@@ -81,12 +94,12 @@ const ptComponents = {
     ),
   },
   list: {
-    bullet: ({ children }: any) => <ul className="list-none space-y-4 my-8 pl-0">{children}</ul>,
+    bullet: ({ children }: any) => <ul className="list-none space-y-4 my-8 ps-0">{children}</ul>,
   },
   listItem: {
     bullet: ({ children }: any) => (
       <li className="flex items-start">
-        <span className="material-symbols-outlined text-primary mr-4 mt-1">check_circle</span>
+        <span className="material-symbols-outlined text-primary me-4 mt-1">check_circle</span>
         <span className="">{children}</span>
       </li>
     ),
@@ -95,18 +108,24 @@ const ptComponents = {
 
 export default async function SingleBlogPage({ params }: PageProps) {
   const { slug } = await params;
-  const blog = await client.fetch(postBySlugQuery, { slug });
+  let blog: any = null;
+  let allPosts: any[] = [];
+
+  try {
+    blog = await client.fetch(postBySlugQuery, { slug });
+    allPosts = await client.fetch(allPostsQuery);
+  } catch (error) {
+    console.warn("Failed to fetch blog post from Sanity:", error);
+  }
 
   if (!blog) {
     notFound();
   }
 
   // Get up to 3 related blogs in the same category
-  // For simplicity here, we'll fetch all and filter. In a real large app, do this in GROQ.
-  const allPosts = await client.fetch(allPostsQuery);
-  const relatedBlogs = allPosts
-    .filter((b: any) => b.category === blog.category && b.slug !== blog.slug)
-    .slice(0, 3);
+  const relatedBlogs = Array.isArray(allPosts)
+    ? allPosts.filter((b: any) => b.category === blog.category && b.slug !== blog.slug).slice(0, 3)
+    : [];
 
   // If not enough related, pad with recent blogs
   if (relatedBlogs.length < 3) {
