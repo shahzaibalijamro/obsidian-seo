@@ -121,12 +121,12 @@ export default function ServicesSection({
                                         <p className="font-body-md text-on-surface-variant flex-grow mb-8">{service.description}</p>
                                         {service.linkText && service.linkHref && (
                                             <a className="font-label-md text-primary mt-auto flex items-center gap-2 hover:text-on-surface transition-colors" href={service.linkHref}>
-                                                {service.linkText} <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                                                {service.linkText} <span className="material-symbols-outlined text-sm rtl:rotate-180">arrow_forward</span>
                                             </a>
                                         )}
                                         {service.linkText && !service.linkHref && (
                                             <span className="font-label-md text-on-surface-variant mt-auto flex items-center gap-2 opacity-60 cursor-not-allowed" aria-disabled="true">
-                                                {service.linkText} <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                                                {service.linkText} <span className="material-symbols-outlined text-sm rtl:rotate-180">arrow_forward</span>
                                             </span>
                                         )}
                                     </>
@@ -143,7 +143,7 @@ export default function ServicesSection({
                                 href={footerAction.href}
                             >
                                 {footerAction.text}
-                                <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                                <span className="material-symbols-outlined text-sm rtl:rotate-180">arrow_forward</span>
                             </a>
                         ) : (
                             <button
@@ -152,7 +152,7 @@ export default function ServicesSection({
                                 className="inline-flex px-8 py-4 bg-inverse-primary text-on-accent font-label-md rounded-full items-center justify-center gap-2 opacity-50 cursor-not-allowed"
                             >
                                 {footerAction.text}
-                                <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                                <span className="material-symbols-outlined text-sm rtl:rotate-180">arrow_forward</span>
                             </button>
                         )}
                     </div>

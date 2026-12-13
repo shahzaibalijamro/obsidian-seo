@@ -240,7 +240,8 @@ export default function Header() {
         </div>
     );
 
-    const contactHref = isArabic ? "/ar#contact" : "#contact";
+    const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+    const contactHref = normalizedPath === "/contact" || normalizedPath === "/ar/contact" ? "#contact-form" : "#contact";
     const quoteLabel = isArabic ? "طلب عرض سعر" : "Request a Quote";
 
     return (
@@ -275,7 +276,7 @@ export default function Header() {
                                         <p className="font-label-md font-semibold text-primary">{isArabic ? "المدن والمناطق" : "Locations"}</p>
                                         <Link href={isArabic ? "/ar/locations" : "/locations"} onClick={closeMenu} className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1">
                                             <span>{isArabic ? "عرض جميع المدن" : "View All Cities"}</span>
-                                            <span aria-hidden="true">&rarr;</span>
+                                            <span aria-hidden="true" className="rtl:inline-block rtl:rotate-180">&rarr;</span>
                                         </Link>
                                     </div>
                                     <div className="grid grid-cols-2 gap-x-4">
@@ -298,7 +299,7 @@ export default function Header() {
                                         <p className="font-label-md font-semibold text-primary">{isArabic ? "القطاعات المتخصصة" : "Industries"}</p>
                                         <Link href={isArabic ? "/ar/industries" : "/industries"} onClick={closeMenu} className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1">
                                             <span>{isArabic ? "عرض جميع القطاعات" : "View All Industries"}</span>
-                                            <span aria-hidden="true">&rarr;</span>
+                                            <span aria-hidden="true" className="rtl:inline-block rtl:rotate-180">&rarr;</span>
                                         </Link>
                                     </div>
                                     <div className="grid grid-cols-2 gap-x-4">
@@ -347,16 +348,18 @@ export default function Header() {
                     <div id="desktop-services-menu" className="absolute left-1/2 top-full z-50 w-[min(1100px,calc(100vw-48px))] -translate-x-1/2 overflow-y-auto max-h-[calc(100dvh-5rem-1rem)] rounded-3xl border border-line bg-surface/95 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.15)] backdrop-blur-2xl">
                         <div className="flex items-center justify-between pb-4 mb-5 border-b border-line-subtle">
                             <div>
-                                <span className="font-label-md font-semibold text-primary text-xs uppercase tracking-wider">Services Hub</span>
-                                <p className="text-xs text-on-surface-variant mt-0.5">Explore our full suite of technical, marketing, and automation services.</p>
+                                <span className="font-label-md font-semibold text-primary text-xs uppercase tracking-wider">{isArabic ? "مركز الخدمات" : "Services Hub"}</span>
+                                <p className="text-xs text-on-surface-variant mt-0.5">
+                                    {isArabic ? "استكشف باقتنا المتكاملة من الخدمات التقنية والتسويقية وحلول الأتمتة." : "Explore our full suite of technical, marketing, and automation services."}
+                                </p>
                             </div>
                             <Link
-                                href="/services"
+                                href={isArabic ? "/ar/services" : "/services"}
                                 onClick={closeMenu}
                                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-on-accent hover:bg-primary bg-primary/10 px-3.5 py-1.5 rounded-full transition-all duration-200"
                             >
-                                <span>Explore All Services</span>
-                                <span aria-hidden="true">&rarr;</span>
+                                <span>{isArabic ? "استكشف جميع الخدمات" : "Explore All Services"}</span>
+                                <span aria-hidden="true" className="rtl:inline-block rtl:rotate-180">&rarr;</span>
                             </Link>
                         </div>
                         <div className="grid grid-cols-4 gap-5">

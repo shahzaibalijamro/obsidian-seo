@@ -68,7 +68,7 @@ export default function ArabicHomePage() {
           imageSrc="https://res.cloudinary.com/dacvedc6z/image/upload/v1791054348/digital_marketing_agency_in_saudi_arabia_absg1s.webp"
           imageAlt="وكالة تسويق رقمي في السعودية - نوى الرقمية"
         />
-        <LocationsSection />
+        <LocationsSection locale="ar" />
         <ServicesSection
           page="home"
           badgeText="قدراتنا وخدماتنا"
@@ -85,7 +85,7 @@ export default function ArabicHomePage() {
             { icon: "phone_iphone", title: "تطوير تطبيقات الجوال", description: "تصميم وبرمجة تطبيقات iOS وAndroid سريعة وسلسة توفر تجربة مستخدم لا تضاهى.", linkText: "تفاصيل الخدمة", linkHref: "/ar/services/app-development" },
             { icon: "web", title: "تطوير مواقع ووردبريس", description: "تصميم مواقع ووردبريس مخصصة وفائقة السرعة مهيأة للسيو واستقطاب العملاء وسهلة الإدارة.", linkText: "تفاصيل الخدمة", linkHref: "/ar/services/wordpress-development" }
           ]}
-          footerAction={{ text: "استكشف كافة الخدمات" }}
+          footerAction={{ text: "استكشف كافة الخدمات", href: "/ar/services" }}
         />
         <FeaturesSection
           badgeText="لماذا نوى"
@@ -113,6 +113,7 @@ export default function ArabicHomePage() {
           ]}
         />
         <CaseStudiesSection
+          locale="ar"
           badge="دراسات الحالة"
           title="مشاريع واقعية وتحديات حقيقية قمنا بحلها"
           description="تعرف على كيفية تكامل التسويق والأتمتة والبرمجة لمضاعفة نمو عملائنا."
@@ -159,6 +160,7 @@ export default function ArabicHomePage() {
           ]}
         />
         <BlogSection
+          locale="ar"
           badge="الرؤى والمقالات"
           title="نصائح عملية واستراتيجيات نمو في السوق السعودي"
           description="استكشف مقالات متخصصة في السيو، الإعلانات الرقمية، الذكاء الاصطناعي، وتطوير الويب لتعزيز مبيعاتك."

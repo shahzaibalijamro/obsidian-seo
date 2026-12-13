@@ -83,7 +83,7 @@ export default function HeroSection({
                                         : "px-8 py-4 border border-outline-variant text-on-surface font-label-md rounded-full text-center hover:border-primary hover:text-primary transition-all duration-300 backdrop-blur-sm flex items-center justify-center gap-2"
                                 }
                             >
-                                {btn.text} {btn.icon && <span className="material-symbols-outlined text-sm">{btn.icon}</span>}
+                                {btn.text} {btn.icon && <span className={`material-symbols-outlined text-sm ${btn.icon === "arrow_forward" ? "rtl:rotate-180" : ""}`}>{btn.icon}</span>}
                             </a>
                         ))}
                     </motion.div>

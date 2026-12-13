@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getCanonicalUrl } from "@/lib/seo";
-import ContactSection from "@/components/ContactSection";
+import ArabicContactClient from "./ArabicContactClient";
 
 export const metadata: Metadata = {
   title: "تواصل معنا | نوى الرقمية",
@@ -16,9 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function ArabicContactPage() {
-  return (
-    <main className="pt-24">
-      <ContactSection />
-    </main>
-  );
+  return <ArabicContactClient />;
 }
