@@ -9,11 +9,6 @@ export const metadata: Metadata = {
   description: "Navigating the digital frontier with strategic foresight and technical precision. Explore our latest thoughts on strategy, design, and engineering.",
   alternates: {
     canonical: getCanonicalUrl("/blogs"),
-    languages: {
-      en: getCanonicalUrl("/blogs"),
-      ar: getCanonicalUrl("/ar/blogs"),
-      "x-default": getCanonicalUrl("/blogs"),
-    },
   },
 };
 
@@ -23,12 +18,10 @@ export default async function BlogsPage() {
   let posts: any[] = [];
   let categories: any[] = [];
   try {
-    const fetchedPosts = await client.fetch(allPostsQuery);
-    const fetchedCategories = await client.fetch(categoriesQuery);
-    posts = Array.isArray(fetchedPosts) ? fetchedPosts : [];
-    categories = Array.isArray(fetchedCategories) ? fetchedCategories : [];
+    posts = (await client.fetch(allPostsQuery)) || [];
+    categories = (await client.fetch(categoriesQuery)) || [];
   } catch (error) {
-    console.warn("Failed to fetch posts from Sanity:", error);
+    console.warn("Could not fetch posts/categories from Sanity:", error);
   }
 
   return (

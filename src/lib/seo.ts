@@ -21,34 +21,22 @@ interface PageMetadataOptions {
   description: string;
   path: string;
   noIndex?: boolean;
-  locale?: 'en' | 'ar';
 }
 
 /**
- * Generates consistent Metadata object with self-referencing canonical URL
- * and reciprocal hreflang alternate language tags.
+ * Generates consistent Metadata object with self-referencing canonical URL.
  */
 export function createPageMetadata({
   title,
   description,
   path,
   noIndex = false,
-  locale = 'en',
 }: PageMetadataOptions): Metadata {
-  const cleanPath = path.startsWith('/') ? path : `/${path}`;
-  const enPath = cleanPath.replace(/^\/ar(\/|$)/, '$1') || '/';
-  const arPath = enPath === '/' ? '/ar' : `/ar${enPath}`;
-
   return {
     title,
     description,
     alternates: {
-      canonical: getCanonicalUrl(locale === 'ar' ? arPath : enPath),
-      languages: {
-        en: getCanonicalUrl(enPath),
-        ar: getCanonicalUrl(arPath),
-        'x-default': getCanonicalUrl(enPath),
-      },
+      canonical: getCanonicalUrl(path),
     },
     ...(noIndex && {
       robots: {

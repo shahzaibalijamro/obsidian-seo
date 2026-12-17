@@ -19,11 +19,6 @@ export const metadata: Metadata = {
   description: "Learn about Nawa Digital's mission, team, and approach to digital marketing, AI automation, and web development in Saudi Arabia.",
   alternates: {
     canonical: getCanonicalUrl("/about"),
-    languages: {
-      en: getCanonicalUrl("/about"),
-      ar: getCanonicalUrl("/ar/about"),
-      "x-default": getCanonicalUrl("/about"),
-    },
   },
 };
 

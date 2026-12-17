@@ -10,11 +10,6 @@ export const metadata: Metadata = {
     description: "Explore Nawa Digital's Saudi service areas, including Riyadh, Jeddah, Dammam, Makkah, Madinah, and more.",
     alternates: {
         canonical: getCanonicalUrl("/locations"),
-        languages: {
-            en: getCanonicalUrl("/locations"),
-            ar: getCanonicalUrl("/ar/locations"),
-            "x-default": getCanonicalUrl("/locations"),
-        },
     },
 };
 

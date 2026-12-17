@@ -7,11 +7,6 @@ export const metadata: Metadata = {
   description: "Get in touch with Nawa Digital. Request an audit, discuss your project, or schedule a strategy call with our digital experts.",
   alternates: {
     canonical: getCanonicalUrl("/contact"),
-    languages: {
-      en: getCanonicalUrl("/contact"),
-      ar: getCanonicalUrl("/ar/contact"),
-      "x-default": getCanonicalUrl("/contact"),
-    },
   },
 };
 

@@ -26,15 +26,12 @@ interface Post {
 interface BlogsClientProps {
   categories: Category[];
   initialPosts: Post[];
-  locale?: "en" | "ar";
 }
 
-export default function BlogsClient({ categories, initialPosts, locale = "en" }: BlogsClientProps) {
-  const isArabic = locale === "ar";
-  const allCategoryLabel = isArabic ? "جميع المقالات" : "All Insights";
-  const [activeCategory, setActiveCategory] = useState(allCategoryLabel);
+export default function BlogsClient({ categories, initialPosts }: BlogsClientProps) {
+  const [activeCategory, setActiveCategory] = useState("All Insights");
 
-  const filteredBlogs = activeCategory === allCategoryLabel
+  const filteredBlogs = activeCategory === "All Insights"
     ? initialPosts
     : initialPosts.filter(blog => blog.category === activeCategory);
 
@@ -43,13 +40,13 @@ export default function BlogsClient({ categories, initialPosts, locale = "en" }:
       {/* Category Filter */}
       <div className="mb-12 flex flex-wrap items-center gap-3 md:gap-4 glass-panel bg-surface/20 backdrop-blur-xl p-4 rounded-lg sticky top-18 sm:top-22 z-40">
         <button
-          onClick={() => setActiveCategory(allCategoryLabel)}
-          className={`px-4 py-2 rounded-md font-label-md text-sm transition-colors ${activeCategory === allCategoryLabel
+          onClick={() => setActiveCategory("All Insights")}
+          className={`px-4 py-2 rounded-md font-label-md text-sm transition-colors ${activeCategory === "All Insights"
             ? "bg-primary/10 text-primary border border-primary/20"
             : "text-on-surface-variant hover:text-on-surface hover:bg-line-subtle border border-transparent"
             }`}
         >
-          {allCategoryLabel}
+          All Insights
         </button>
         {categories.map((category) => (
           <button
@@ -73,36 +70,31 @@ export default function BlogsClient({ categories, initialPosts, locale = "en" }:
             id={blog.slug}
             title={blog.title}
             category={blog.category}
-            date={blog.publishedAt ? new Date(blog.publishedAt).toLocaleDateString(isArabic ? 'ar-SA' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''}
-            readTime={isArabic ? `${blog.estimatedReadTime || 5} دقائق قراءة` : (blog.estimatedReadTime ? `${blog.estimatedReadTime} min read` : "5 min read")}
+            date={blog.publishedAt ? new Date(blog.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''}
+            readTime={blog.estimatedReadTime ? `${blog.estimatedReadTime} min read` : "5 min read"}
             excerpt={blog.excerpt}
             image={blog.mainImage ? urlForImage(blog.mainImage)?.url() || '' : ''}
-            linkPrefix={isArabic ? "/ar/blogs/" : "/blogs/"}
+            linkPrefix="/blogs/"
           />
         ))}
         {filteredBlogs.length === 0 && (
           <div className="col-span-1 md:col-span-3 text-center py-12 text-on-surface-variant">
-            {isArabic ? "لم يتم نشر مقالات باللغة العربية في هذا التصنيف بعد." : "No blogs found for this category."}
+            No blogs found for this category.
           </div>
         )}
       </div>
 
-      {/* Pagination */}
+      {/* Pagination - Dummy for now as per original */}
       <div className="flex items-center justify-center gap-4 pt-8 border-t border-line-subtle">
-        <button
-          aria-label={isArabic ? "الصفحة السابقة" : "Previous page"}
-          className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors opacity-50 cursor-not-allowed"
-        >
-          <span className="material-symbols-outlined text-xl rtl:rotate-180">chevron_left</span>
+        <button className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors opacity-50 cursor-not-allowed">
+          <span className="material-symbols-outlined text-xl">chevron_left</span>
         </button>
         <div className="flex items-center gap-2">
           <button className="w-10 h-10 rounded-full bg-primary/10 text-primary font-label-md flex items-center justify-center border border-primary/20">1</button>
+          <button className="w-10 h-10 rounded-full border border-transparent text-on-surface-variant hover:border-line hover:bg-surface-container font-label-md flex items-center justify-center transition-colors">2</button>
         </div>
-        <button
-          aria-label={isArabic ? "الصفحة التالية" : "Next page"}
-          className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors opacity-50 cursor-not-allowed"
-        >
-          <span className="material-symbols-outlined text-xl rtl:rotate-180">chevron_right</span>
+        <button className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors">
+          <span className="material-symbols-outlined text-xl">chevron_right</span>
         </button>
       </div>
     </>

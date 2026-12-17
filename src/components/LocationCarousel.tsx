@@ -5,11 +5,9 @@ import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 type LocationCarouselProps = {
     children: ReactNode;
     label: string;
-    locale?: "en" | "ar";
 };
 
-export default function LocationCarousel({ children, label, locale = "en" }: LocationCarouselProps) {
-    const isArabic = locale === "ar";
+export default function LocationCarousel({ children, label }: LocationCarouselProps) {
     const trackRef = useRef<HTMLUListElement>(null);
     const [canGoPrevious, setCanGoPrevious] = useState(false);
     const [canGoNext, setCanGoNext] = useState(true);
@@ -20,9 +18,8 @@ export default function LocationCarousel({ children, label, locale = "en" }: Loc
 
         const updateButtons = () => {
             const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-            const currentOffset = Math.abs(track.scrollLeft);
-            setCanGoPrevious(currentOffset > 2);
-            setCanGoNext(currentOffset < maxScroll - 2);
+            setCanGoPrevious(track.scrollLeft > 2);
+            setCanGoNext(track.scrollLeft < maxScroll - 2);
         };
 
         updateButtons();
@@ -41,27 +38,7 @@ export default function LocationCarousel({ children, label, locale = "en" }: Loc
         const track = trackRef.current;
         if (!track) return;
 
-        const isRtl = getComputedStyle(track).direction === "rtl";
-        const trackRect = track.getBoundingClientRect();
-
-        if (isRtl) {
-            const targets = Array.from(track.children, (item) =>
-                track.scrollLeft + (item.getBoundingClientRect().right - trackRect.right)
-            );
-            const target = direction === 1
-                ? targets.find((pos) => pos < track.scrollLeft - 2)
-                : targets.findLast((pos) => pos > track.scrollLeft + 2);
-
-            if (target === undefined) return;
-
-            track.scrollTo({
-                left: target,
-                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-            });
-            return;
-        }
-
-        const trackLeft = trackRect.left;
+        const trackLeft = track.getBoundingClientRect().left;
         const starts = Array.from(track.children, (item) =>
             item.getBoundingClientRect().left - trackLeft + track.scrollLeft
         );
@@ -82,21 +59,21 @@ export default function LocationCarousel({ children, label, locale = "en" }: Loc
             <div className="mb-5 hidden justify-end gap-3 md:flex">
                 <button
                     type="button"
-                    aria-label={isArabic ? "المدن السابقة" : "Previous locations"}
+                    aria-label="Previous locations"
                     onClick={() => move(-1)}
                     disabled={!canGoPrevious}
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-primary shadow-[var(--base-shadow)] transition-colors hover:border-primary/30 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-surface"
                 >
-                    <span aria-hidden="true" className="material-symbols-outlined rtl:rotate-180">arrow_back</span>
+                    <span aria-hidden="true" className="material-symbols-outlined">arrow_back</span>
                 </button>
                 <button
                     type="button"
-                    aria-label={isArabic ? "المدن التالية" : "Next locations"}
+                    aria-label="Next locations"
                     onClick={() => move(1)}
                     disabled={!canGoNext}
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-primary shadow-[var(--base-shadow)] transition-colors hover:border-primary/30 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-surface"
                 >
-                    <span aria-hidden="true" className="material-symbols-outlined rtl:rotate-180">arrow_forward</span>
+                    <span aria-hidden="true" className="material-symbols-outlined">arrow_forward</span>
                 </button>
             </div>
 

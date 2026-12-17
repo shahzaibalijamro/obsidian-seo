@@ -22,11 +22,6 @@ export const metadata: Metadata = {
   description: "NAWA is a digital marketing agency in Saudi Arabia. We connect SEO, paid media, AI automation, and web development to drive real business growth.",
   alternates: {
     canonical: getCanonicalUrl("/"),
-    languages: {
-      en: getCanonicalUrl("/"),
-      ar: getCanonicalUrl("/ar"),
-      "x-default": getCanonicalUrl("/"),
-    },
   },
 };
 

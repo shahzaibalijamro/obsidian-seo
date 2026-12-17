@@ -20,9 +20,9 @@ export const revalidate = 60; // Revalidate every 60 seconds
 export async function generateStaticParams() {
   try {
     const posts = await client.fetch(allPostsQuery);
-    return Array.isArray(posts) ? posts.map((post: any) => ({
+    return (posts || []).map((post: any) => ({
       slug: post.slug,
-    })) : [];
+    }));
   } catch (error) {
     console.warn("Could not fetch posts for generateStaticParams:", error);
     return [];
@@ -31,9 +31,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  let blog: any = null;
   try {
-    blog = await client.fetch(postBySlugQuery, { slug });
+    const blog = await client.fetch(postBySlugQuery, { slug });
 
     if (!blog) {
       return {};
@@ -47,18 +46,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
       alternates: {
         canonical: getCanonicalUrl(`/blogs/${slug}`),
-        languages: {
-          en: getCanonicalUrl(`/blogs/${slug}`),
-          ...(blog.translatedSlug && {
-            ar: getCanonicalUrl(`/ar/blogs/${blog.translatedSlug}`),
-          }),
-          "x-default": getCanonicalUrl(`/blogs/${slug}`),
-        },
       },
     };
   } catch (error) {
-    console.warn(`Could not fetch metadata for blog with slug "${slug}" from Sanity:`, error);
-    return {};
+    return {
+      title: "Insights | Nawa Digital",
+      description: "Nawa Digital Insights & Blog",
+    };
   }
 }
 
@@ -173,7 +167,7 @@ const ptComponents = {
       );
     },
     blockquote: ({ children }: any) => (
-      <blockquote className="my-10 py-6 ps-6 border-s-4 border-primary bg-surface-container-low rounded-e-lg">
+      <blockquote className="my-10 py-6 pl-6 border-l-4 border-primary bg-surface-container-low rounded-r-lg">
         <p className="font-headline-md text-lg md:text-xl text-on-surface italic m-0">
           {children}
         </p>
@@ -181,13 +175,13 @@ const ptComponents = {
     ),
   },
   list: {
-    bullet: ({ children }: any) => <ul className="list-none space-y-3 my-6 ps-0">{children}</ul>,
+    bullet: ({ children }: any) => <ul className="list-none space-y-3 my-6 pl-0">{children}</ul>,
     number: ({ children }: any) => <ol className="list-decimal space-y-3 my-6 pl-6 text-base md:text-lg text-on-surface">{children}</ol>,
   },
   listItem: {
     bullet: ({ children }: any) => (
       <li className="flex items-start text-base md:text-lg text-on-surface">
-        <span className="material-symbols-outlined text-primary me-3 mt-1 text-lg shrink-0">check_circle</span>
+        <span className="material-symbols-outlined text-primary mr-3 mt-1 text-lg shrink-0">check_circle</span>
         <span>{children}</span>
       </li>
     ),
@@ -227,10 +221,9 @@ export default async function SingleBlogPage({ params }: PageProps) {
   let allPosts: any[] = [];
   try {
     blog = await client.fetch(postBySlugQuery, { slug });
-    const posts = await client.fetch(allPostsQuery);
-    allPosts = Array.isArray(posts) ? posts : [];
+    allPosts = await client.fetch(allPostsQuery) || [];
   } catch (error) {
-    console.warn("Failed to fetch blog post from Sanity:", error);
+    console.warn(`Could not fetch blog with slug "${slug}" from Sanity:`, error);
   }
 
   if (!blog) {

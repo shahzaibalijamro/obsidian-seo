@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { usePathname } from "next/navigation";
 
 type Testimonial = {
     quote: string;
@@ -42,8 +41,6 @@ export default function TestimonialsSection({
     testimonials = defaultTestimonials,
     className = ""
 }: TestimonialsSectionProps = {}) {
-    const pathname = usePathname() || "";
-    const isArabic = pathname.startsWith("/ar");
     const [currentIndex, setCurrentIndex] = useState(0);
 
     const prev = () => setCurrentIndex(curr => (curr === 0 ? testimonials.length - 1 : curr - 1));
@@ -66,13 +63,13 @@ export default function TestimonialsSection({
                     </p>
                 </div>
                 <div className="relative max-w-4xl mx-auto">
-                    <div className="overflow-hidden relative md:px-12" dir="ltr">
+                    <div className="overflow-hidden relative md:px-12">
                         <div
                             className="flex transition-transform duration-500 ease-out"
                             style={{ transform: `translateX(-${currentIndex * 100}%)` }}
                         >
                             {testimonials.map((test, idx) => (
-                                <div key={idx} className="w-full flex-shrink-0 px-4" dir={isArabic ? "rtl" : "ltr"}>
+                                <div key={idx} className="w-full flex-shrink-0 px-4">
                                     <div className="glass-panel p-10 rounded-3xl relative overflow-hidden text-center flex flex-col min-h-[400px] justify-center">
                                         {!test.initials && (
                                             <span className="material-symbols-outlined text-4xl text-primary/20 absolute top-4 left-4">
@@ -111,16 +108,12 @@ export default function TestimonialsSection({
                         </div>
                     </div>
                     <button
-                        type="button"
-                        aria-label={isArabic ? "الشهادة السابقة" : "Previous testimonial"}
                         onClick={prev}
                         className="absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-panel flex items-center justify-center text-primary hover:bg-primary/10 transition-colors z-10"
                     >
                         <span className="material-symbols-outlined">chevron_left</span>
                     </button>
                     <button
-                        type="button"
-                        aria-label={isArabic ? "الشهادة التالية" : "Next testimonial"}
                         onClick={next}
                         className="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-panel flex items-center justify-center text-primary hover:bg-primary/10 transition-colors z-10"
                     >

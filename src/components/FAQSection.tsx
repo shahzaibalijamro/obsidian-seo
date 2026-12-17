@@ -85,7 +85,7 @@ export default function FAQSection({
                   aria-expanded={activeIndex === idx}
                   aria-controls={`${id}-answer-${idx}`}
                   onClick={() => setActiveIndex(activeIndex === idx ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 text-start font-headline-md text-lg text-on-surface focus-visible:outline-2 focus-visible:outline-primary"
+                  className="flex w-full items-center justify-between gap-4 text-left font-headline-md text-lg text-on-surface focus-visible:outline-2 focus-visible:outline-primary"
                 >
                   {faq.question}
                   <span aria-hidden="true" className="material-symbols-outlined text-on-surface-variant transition-colors group-hover:text-primary">

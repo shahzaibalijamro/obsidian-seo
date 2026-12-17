@@ -2,14 +2,12 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import LanguageToggle from "./LanguageToggle";
 
 type NavItem = { label: string; href?: string };
 type MenuName = "services" | "locations" | "industries";
 
-const enServiceGroups: { title: string; items: NavItem[] }[] = [
+const serviceGroups: { title: string; items: NavItem[] }[] = [
     { title: "Marketing", items: [
         { label: "SEO", href: "/services/search-engine-optimization" },
         { label: "Search Engine Marketing", href: "/services/search-engine-marketing" },
@@ -33,38 +31,7 @@ const enServiceGroups: { title: string; items: NavItem[] }[] = [
     ] },
 ];
 
-const arServiceGroups: { title: string; items: NavItem[] }[] = [
-    { title: "التسويق الرقمي", items: [
-        { label: "تحسين محركات البحث (SEO)", href: "/ar/services/search-engine-optimization" },
-        { label: "إعلانات محركات البحث (SEM)", href: "/ar/services/search-engine-marketing" },
-        { label: "التسويق عبر وسائل التواصل", href: "/ar/services/social-media-marketing" },
-        { label: "إدارة منصات التواصل", href: "/ar/services/social-media-management" },
-        { label: "التسويق بالبريد الإلكتروني", href: "/ar/services/email-marketing" },
-        { label: "التسويق عبر المؤثرين", href: "/ar/services/influencer-marketing" },
-        { label: "إدارة السمعة الرقمية", href: "/ar/services/online-reputation-management" },
-        { label: "تحسين معدل التحويل (CRO)", href: "/ar/services/conversion-rate-optimization" },
-    ] },
-    { title: "صناعة المحتوى", items: [
-        { label: "كتابة وصناعة المحتوى", href: "/ar/services/content-writing" },
-        { label: "التسويق بالمحتوى", href: "/ar/services/content-marketing" }
-    ] },
-    { title: "الأتمتة والذكاء الاصطناعي", items: [
-        { label: "دمج حلول الذكاء الاصطناعي", href: "/ar/services/ai-integration" },
-        { label: "وكلاء الذكاء الاصطناعي", href: "/ar/services/ai-agents" },
-        { label: "روبوتات الدردشة الذكية", href: "/ar/services/ai-chatbots" },
-        { label: "أتمتة العمليات التجارية", href: "/ar/services/business-automation" },
-        { label: "حلول الذكاء الاصطناعي المخصصة", href: "/ar/services/custom-ai-solutions" },
-    ] },
-    { title: "التطوير البرمجي", items: [
-        { label: "تطوير وتصميم المواقع", href: "/ar/services/web-development" },
-        { label: "تطوير البرمجيات", href: "/ar/services/software-development" },
-        { label: "تطوير تطبيقات الجوال", href: "/ar/services/app-development" },
-        { label: "تطوير مواقع ووردبريس", href: "/ar/services/wordpress-development" },
-        { label: "تطوير متاجر شوبيفاي", href: "/ar/services/shopify-ecommerce-development" }
-    ] },
-];
-
-const enLocations: NavItem[] = [
+const locations: NavItem[] = [
     { label: "Riyadh", href: "/locations/riyadh" },
     { label: "Jeddah", href: "/locations/jeddah" },
     { label: "Dammam", href: "/locations/dammam" },
@@ -73,22 +40,7 @@ const enLocations: NavItem[] = [
     { label: "Khobar", href: "/locations/khobar" }, { label: "Jubail", href: "/locations/jubail" }, { label: "Tabuk", href: "/locations/tabuk" },
     { label: "Taif", href: "/locations/taif" }, { label: "Abha", href: "/locations/abha" }, { label: "Buraydah", href: "/locations/buraydah" },
 ];
-
-const arLocations: NavItem[] = [
-    { label: "الرياض", href: "/ar/locations/riyadh" },
-    { label: "جدة", href: "/ar/locations/jeddah" },
-    { label: "الدمام", href: "/ar/locations/dammam" },
-    { label: "مكة المكرمة", href: "/ar/locations/makkah" },
-    { label: "المدينة المنورة", href: "/ar/locations/madinah" },
-    { label: "الخبر", href: "/ar/locations/khobar" },
-    { label: "الجبيل", href: "/ar/locations/jubail" },
-    { label: "تبوك", href: "/ar/locations/tabuk" },
-    { label: "الطائف", href: "/ar/locations/taif" },
-    { label: "أبها", href: "/ar/locations/abha" },
-    { label: "بريدة", href: "/ar/locations/buraydah" },
-];
-
-const enIndustries: NavItem[] = [
+const industries: NavItem[] = [
     { label: "Real Estate", href: "/industries/real-estate" },
     { label: "Healthcare & Clinics", href: "/industries/healthcare-clinics" },
     { label: "Restaurants & Food & Beverage", href: "/industries/restaurants-food-beverage" },
@@ -107,41 +59,18 @@ const enIndustries: NavItem[] = [
     { label: "Manufacturing", href: "/industries/manufacturing" },
     { label: "Technology & SaaS", href: "/industries/technology-saas" },
 ];
-
-const arIndustries: NavItem[] = [
-    { label: "العقارات والتطوير العقاري", href: "/ar/industries/real-estate" },
-    { label: "الرعاية الصحية والعيادات", href: "/ar/industries/healthcare-clinics" },
-    { label: "المطاعم والأغذية والمشروبات", href: "/ar/industries/restaurants-food-beverage" },
-    { label: "التجزئة والتجارة الإلكترونية", href: "/ar/industries/retail-ecommerce" },
-    { label: "الضيافة والفنادق", href: "/ar/industries/hospitality-hotels" },
-    { label: "السياحة والسفر", href: "/ar/industries/travel-tourism" },
-    { label: "السيارات والمركبات", href: "/ar/industries/automotive" },
-    { label: "التعليم والتدريب", href: "/ar/industries/education" },
-    { label: "صالونات التجميل والسبا", href: "/ar/industries/beauty-salons-spas" },
-    { label: "الخدمات القانونية والمحاماة", href: "/ar/industries/legal-services" },
-    { label: "المقاولات والهندسة", href: "/ar/industries/construction-engineering" },
-    { label: "الأندية الرياضية واللياقة", href: "/ar/industries/fitness-gyms" },
-    { label: "المالية والتقنية المالية (فنتك)", href: "/ar/industries/finance-fintech" },
-    { label: "الخدمات اللوجستية والنقل", href: "/ar/industries/logistics-transportation" },
-    { label: "الخدمات المهنية والاستشارية", href: "/ar/industries/professional-services" },
-    { label: "الصناعة والإنتاج", href: "/ar/industries/manufacturing" },
-    { label: "التقنية والبرمجيات كخدمة (SaaS)", href: "/ar/industries/technology-saas" },
-];
-
-const enNavLinks = [
+const navLinks = [
     { href: "/about", label: "About" }, { href: "/case-studies", label: "Case Studies" },
     { href: "/blogs", label: "Blogs" }, { href: "/contact", label: "Contact" },
-];
-
-const arNavLinks = [
-    { href: "/ar/about", label: "عن نوى" }, { href: "/ar/case-studies", label: "دراسات الحالة" },
-    { href: "/ar/blogs", label: "المدونة" }, { href: "/ar/contact", label: "تواصل معنا" },
 ];
 
 function splitIntoTwoColumns<T>(items: T[]): [T[], T[]] {
     const midpoint = Math.ceil(items.length / 2);
     return [items.slice(0, midpoint), items.slice(midpoint)];
 }
+
+const locationColumns = splitIntoTwoColumns(locations);
+const industryColumns = splitIntoTwoColumns(industries);
 
 function MenuItem({ item, onNavigate, mobile = false }: { item: NavItem; onNavigate?: () => void; mobile?: boolean }) {
     const classes = `block rounded-xl px-3 text-sm leading-snug ${mobile ? "py-2.5" : "py-2"}`;
@@ -151,17 +80,6 @@ function MenuItem({ item, onNavigate, mobile = false }: { item: NavItem; onNavig
 }
 
 export default function Header() {
-    const pathname = usePathname() || "/";
-    const isArabic = pathname.startsWith("/ar");
-
-    const serviceGroups = isArabic ? arServiceGroups : enServiceGroups;
-    const locations = isArabic ? arLocations : enLocations;
-    const industries = isArabic ? arIndustries : enIndustries;
-    const navLinks = isArabic ? arNavLinks : enNavLinks;
-
-    const locationColumns = splitIntoTwoColumns(locations);
-    const industryColumns = splitIntoTwoColumns(industries);
-
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [mobileOpen, setMobileOpen] = useState<MenuName | null>(null);
     const [desktopOpen, setDesktopOpen] = useState<MenuName | null>(null);
@@ -236,13 +154,9 @@ export default function Header() {
                 <span className="flex items-center gap-3"><span aria-hidden="true" className="material-symbols-outlined text-2xl text-primary">{icon}</span>{label}</span>
                 <span aria-hidden="true" className={`material-symbols-outlined text-2xl text-primary transition-transform ${mobileOpen === name ? "rotate-180" : ""}`}>expand_more</span>
             </button>
-            <div id={`mobile-${name}-menu`} hidden={mobileOpen !== name} className="pb-4 ps-2">{content}</div>
+            <div id={`mobile-${name}-menu`} hidden={mobileOpen !== name} className="pb-4 pl-2">{content}</div>
         </div>
     );
-
-    const normalizedPath = pathname.replace(/\/+$/, "") || "/";
-    const contactHref = normalizedPath === "/contact" || normalizedPath === "/ar/contact" ? "#contact-form" : "#contact";
-    const quoteLabel = isArabic ? "طلب عرض سعر" : "Request a Quote";
 
     return (
         <nav className="fixed top-0 z-50 w-full" aria-label="Main navigation">
@@ -261,22 +175,20 @@ export default function Header() {
                 }}
                 className="relative z-50 mx-auto flex h-16 max-w-container-max items-center justify-between px-margin-mobile sm:h-20 sm:px-margin-desktop"
             >
-                <Link onClick={closeMenu} href={isArabic ? "/ar" : "/"} className="inline-flex mb-1 shrink-0 items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-                    <Image src="/nawa_digital_logo_blue.svg" alt="Nawa Digital Logo" width={1000} height={299} loading="eager" className="h-9 w-auto sm:h-10" />
-                </Link>
+                <Link onClick={closeMenu} href="/" className="inline-flex mb-1 shrink-0 items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"><Image src="/nawa_digital_logo_blue.svg" alt="Nawa Digital Logo" width={1000} height={299} loading="eager" className="h-9 w-auto sm:h-10" /></Link>
 
                 <div className="hidden items-center gap-5 xl:flex 2xl:gap-7">
-                    {desktopTrigger("services", isArabic ? "خدماتنا" : "Services")}
+                    {desktopTrigger("services", "Services")}
                     <div className="relative">
-                        {desktopTrigger("locations", isArabic ? "المدن" : "Locations")}
+                        {desktopTrigger("locations", "Locations")}
                         {desktopOpen === "locations" && (
                             <div className="absolute left-1/2 top-full z-50 w-[420px] -translate-x-1/2 pt-5">
                                 <div id="desktop-locations-menu" className="max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl border border-line bg-surface/95 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.15)] backdrop-blur-2xl">
                                     <div className="flex items-center justify-between pb-2 mb-3 border-b border-line-subtle px-3">
-                                        <p className="font-label-md font-semibold text-primary">{isArabic ? "المدن والمناطق" : "Locations"}</p>
-                                        <Link href={isArabic ? "/ar/locations" : "/locations"} onClick={closeMenu} className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1">
-                                            <span>{isArabic ? "عرض جميع المدن" : "View All Cities"}</span>
-                                            <span aria-hidden="true" className="rtl:inline-block rtl:rotate-180">&rarr;</span>
+                                        <p className="font-label-md font-semibold text-primary">Locations</p>
+                                        <Link href="/locations" onClick={closeMenu} className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1">
+                                            <span>View All Cities</span>
+                                            <span aria-hidden="true">&rarr;</span>
                                         </Link>
                                     </div>
                                     <div className="grid grid-cols-2 gap-x-4">
@@ -291,15 +203,15 @@ export default function Header() {
                         )}
                     </div>
                     <div className="relative">
-                        {desktopTrigger("industries", isArabic ? "القطاعات" : "Industries")}
+                        {desktopTrigger("industries", "Industries")}
                         {desktopOpen === "industries" && (
                             <div className="absolute left-1/2 top-full z-50 w-[620px] -translate-x-1/2 pt-5">
                                 <div id="desktop-industries-menu" className="max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl border border-line bg-surface/95 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.15)] backdrop-blur-2xl">
                                     <div className="flex items-center justify-between pb-2 mb-3 border-b border-line-subtle px-3">
-                                        <p className="font-label-md font-semibold text-primary">{isArabic ? "القطاعات المتخصصة" : "Industries"}</p>
-                                        <Link href={isArabic ? "/ar/industries" : "/industries"} onClick={closeMenu} className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1">
-                                            <span>{isArabic ? "عرض جميع القطاعات" : "View All Industries"}</span>
-                                            <span aria-hidden="true" className="rtl:inline-block rtl:rotate-180">&rarr;</span>
+                                        <p className="font-label-md font-semibold text-primary">Industries</p>
+                                        <Link href="/industries" onClick={closeMenu} className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1">
+                                            <span>View All Industries</span>
+                                            <span aria-hidden="true">&rarr;</span>
                                         </Link>
                                     </div>
                                     <div className="grid grid-cols-2 gap-x-4">
@@ -316,12 +228,9 @@ export default function Header() {
                     {navLinks.map((link) => <Link key={link.href} href={link.href} onPointerEnter={() => setDesktopOpen(null)} onFocus={() => setDesktopOpen(null)} className="font-body-md text-on-surface-variant transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">{link.label}</Link>)}
                 </div>
 
-                <div className="flex items-center gap-3">
-                    <LanguageToggle />
+                <div className="flex items-center gap-4">
                     <div className="hidden md:block">
-                        <a href={contactHref} onClick={closeMenu} className="rounded-full bg-inverse-primary px-6 py-3 font-label-md text-on-accent shadow-[var(--glow-primary-sm)] transition-all duration-300 hover:bg-accent-soft hover:text-on-accent-soft hover:shadow-[var(--glow-primary-lg)]">
-                            {quoteLabel}
-                        </a>
+                        <a href="#contact" onClick={closeMenu} className="rounded-full bg-inverse-primary px-6 py-3 font-label-md text-on-accent shadow-[var(--glow-primary-sm)] transition-all duration-300 hover:bg-accent-soft hover:text-on-accent-soft hover:shadow-[var(--glow-primary-lg)]">Request a Quote</a>
                     </div>
                     <button
                         ref={mobileToggleRef}
@@ -348,18 +257,16 @@ export default function Header() {
                     <div id="desktop-services-menu" className="absolute left-1/2 top-full z-50 w-[min(1100px,calc(100vw-48px))] -translate-x-1/2 overflow-y-auto max-h-[calc(100dvh-5rem-1rem)] rounded-3xl border border-line bg-surface/95 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.15)] backdrop-blur-2xl">
                         <div className="flex items-center justify-between pb-4 mb-5 border-b border-line-subtle">
                             <div>
-                                <span className="font-label-md font-semibold text-primary text-xs uppercase tracking-wider">{isArabic ? "مركز الخدمات" : "Services Hub"}</span>
-                                <p className="text-xs text-on-surface-variant mt-0.5">
-                                    {isArabic ? "استكشف باقتنا المتكاملة من الخدمات التقنية والتسويقية وحلول الأتمتة." : "Explore our full suite of technical, marketing, and automation services."}
-                                </p>
+                                <span className="font-label-md font-semibold text-primary text-xs uppercase tracking-wider">Services Hub</span>
+                                <p className="text-xs text-on-surface-variant mt-0.5">Explore our full suite of technical, marketing, and automation services.</p>
                             </div>
                             <Link
-                                href={isArabic ? "/ar/services" : "/services"}
+                                href="/services"
                                 onClick={closeMenu}
                                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-on-accent hover:bg-primary bg-primary/10 px-3.5 py-1.5 rounded-full transition-all duration-200"
                             >
-                                <span>{isArabic ? "استكشف جميع الخدمات" : "Explore All Services"}</span>
-                                <span aria-hidden="true" className="rtl:inline-block rtl:rotate-180">&rarr;</span>
+                                <span>Explore All Services</span>
+                                <span aria-hidden="true">&rarr;</span>
                             </Link>
                         </div>
                         <div className="grid grid-cols-4 gap-5">
@@ -369,49 +276,48 @@ export default function Header() {
                 )}
             </div>
 
-            <div id="mobile-navigation" className={`fixed inset-0 z-40 flex h-dvh w-full flex-col overflow-hidden bg-mesh transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] xl:hidden ${isMenuOpen ? "translate-x-0" : isArabic ? "-translate-x-full" : "translate-x-full"}`} inert={!isMenuOpen}>
+            <div id="mobile-navigation" className={`fixed inset-0 z-40 flex h-dvh w-full flex-col overflow-hidden bg-mesh transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] xl:hidden ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`} inert={!isMenuOpen}>
                 <div className="menu-orb pointer-events-none absolute left-1/4 top-1/4 z-0 h-[600px] w-[600px] rounded-full bg-primary/20 blur-[100px]" />
                 <div className="menu-orb pointer-events-none absolute bottom-0 right-1/4 z-0 h-[500px] w-[500px] rounded-full bg-inverse-primary/20 blur-[120px]" />
                 <div className="h-20 w-full flex-shrink-0" />
                 <div className="relative z-10 flex flex-1 flex-col overflow-y-auto px-margin-mobile pb-24 pt-4">
-                    <LanguageToggle mobile className="mb-3 border-b border-line-subtle pb-3" />
-                    {mobileAccordion("services", isArabic ? "خدماتنا" : "Services", "grid_view", <div className="space-y-5">
+                    {mobileAccordion("services", "Services", "grid_view", <div className="space-y-5">
                         <Link
-                            href={isArabic ? "/ar/services" : "/services"}
+                            href="/services"
                             onClick={closeMenu}
                             className="flex items-center justify-between p-3.5 rounded-xl bg-primary/10 border border-primary/20 text-primary font-label-md text-sm font-semibold hover:bg-primary hover:text-on-accent transition-all duration-200"
                         >
                             <span className="flex items-center gap-2">
                                 <span aria-hidden="true" className="material-symbols-outlined text-base">dashboard_customize</span>
-                                <span>{isArabic ? "استكشف جميع الخدمات" : "Explore All Services Overview"}</span>
+                                <span>Explore All Services Overview</span>
                             </span>
                             <span aria-hidden="true">&rarr;</span>
                         </Link>
                         {serviceGroups.map((group) => <div key={group.title}><p className="mb-1 border-b border-line-subtle px-3 pb-2 font-label-md font-semibold text-primary">{group.title}</p>{group.items.map((item) => <MenuItem key={item.label} item={item} onNavigate={closeMenu} mobile />)}</div>)}
                     </div>)}
-                    {mobileAccordion("locations", isArabic ? "المدن" : "Locations", "location_on", <div>
+                    {mobileAccordion("locations", "Locations", "location_on", <div>
                         <Link
-                            href={isArabic ? "/ar/locations" : "/locations"}
+                            href="/locations"
                             onClick={closeMenu}
                             className="flex items-center justify-between p-3.5 mb-3 rounded-xl bg-primary/10 border border-primary/20 text-primary font-label-md text-sm font-semibold hover:bg-primary hover:text-on-accent transition-all duration-200"
                         >
                             <span className="flex items-center gap-2">
                                 <span aria-hidden="true" className="material-symbols-outlined text-base">map</span>
-                                <span>{isArabic ? "عرض جميع المدن" : "View All Saudi Cities"}</span>
+                                <span>View All Saudi Cities</span>
                             </span>
                             <span aria-hidden="true">&rarr;</span>
                         </Link>
                         {locations.map((item) => <MenuItem key={item.label} item={item} onNavigate={closeMenu} mobile />)}
                     </div>)}
-                    {mobileAccordion("industries", isArabic ? "القطاعات" : "Industries", "domain", <div>
+                    {mobileAccordion("industries", "Industries", "domain", <div>
                         <Link
-                            href={isArabic ? "/ar/industries" : "/industries"}
+                            href="/industries"
                             onClick={closeMenu}
                             className="flex items-center justify-between p-3.5 mb-3 rounded-xl bg-primary/10 border border-primary/20 text-primary font-label-md text-sm font-semibold hover:bg-primary hover:text-on-accent transition-all duration-200"
                         >
                             <span className="flex items-center gap-2">
                                 <span aria-hidden="true" className="material-symbols-outlined text-base">apartment</span>
-                                <span>{isArabic ? "عرض جميع القطاعات" : "View All Industries"}</span>
+                                <span>View All Industries</span>
                             </span>
                             <span aria-hidden="true">&rarr;</span>
                         </Link>
@@ -419,9 +325,7 @@ export default function Header() {
                     </div>)}
                     <div className="my-3 h-px bg-line-subtle" />
                     {navLinks.map((link) => <Link key={link.href} href={link.href} onClick={closeMenu} className="py-3 font-display-lg text-2xl text-on-surface transition-colors hover:text-primary">{link.label}</Link>)}
-                    <a href={contactHref} onClick={closeMenu} className="mt-6 w-full rounded-full bg-inverse-primary px-8 py-4 text-center font-label-md text-on-accent transition-all duration-300 hover:bg-accent-soft hover:text-on-accent-soft md:hidden">
-                        {quoteLabel}
-                    </a>
+                    <a href="#contact" onClick={closeMenu} className="mt-6 w-full rounded-full bg-inverse-primary px-8 py-4 text-center font-label-md text-on-accent transition-all duration-300 hover:bg-accent-soft hover:text-on-accent-soft md:hidden">Request a Quote</a>
                 </div>
             </div>
         </nav>
