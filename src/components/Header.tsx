@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type NavItem = { label: string; href?: string };
@@ -80,6 +81,9 @@ function MenuItem({ item, onNavigate, mobile = false }: { item: NavItem; onNavig
 }
 
 export default function Header() {
+    const pathname = usePathname() || "/";
+    const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+    const contactHref = normalizedPath === "/contact" ? "#contact-form" : "#contact";
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [mobileOpen, setMobileOpen] = useState<MenuName | null>(null);
     const [desktopOpen, setDesktopOpen] = useState<MenuName | null>(null);
@@ -230,7 +234,7 @@ export default function Header() {
 
                 <div className="flex items-center gap-4">
                     <div className="hidden md:block">
-                        <a href="#contact" onClick={closeMenu} className="rounded-full bg-inverse-primary px-6 py-3 font-label-md text-on-accent shadow-[var(--glow-primary-sm)] transition-all duration-300 hover:bg-accent-soft hover:text-on-accent-soft hover:shadow-[var(--glow-primary-lg)]">Request a Quote</a>
+                        <a href={contactHref} onClick={closeMenu} className="rounded-full bg-inverse-primary px-6 py-3 font-label-md text-on-accent shadow-[var(--glow-primary-sm)] transition-all duration-300 hover:bg-accent-soft hover:text-on-accent-soft hover:shadow-[var(--glow-primary-lg)]">Request a Quote</a>
                     </div>
                     <button
                         ref={mobileToggleRef}
@@ -325,7 +329,7 @@ export default function Header() {
                     </div>)}
                     <div className="my-3 h-px bg-line-subtle" />
                     {navLinks.map((link) => <Link key={link.href} href={link.href} onClick={closeMenu} className="py-3 font-display-lg text-2xl text-on-surface transition-colors hover:text-primary">{link.label}</Link>)}
-                    <a href="#contact" onClick={closeMenu} className="mt-6 w-full rounded-full bg-inverse-primary px-8 py-4 text-center font-label-md text-on-accent transition-all duration-300 hover:bg-accent-soft hover:text-on-accent-soft md:hidden">Request a Quote</a>
+                    <a href={contactHref} onClick={closeMenu} className="mt-6 w-full rounded-full bg-inverse-primary px-8 py-4 text-center font-label-md text-on-accent transition-all duration-300 hover:bg-accent-soft hover:text-on-accent-soft md:hidden">Request a Quote</a>
                 </div>
             </div>
         </nav>

@@ -13,7 +13,7 @@ export default function ContactSection() {
   const services = [
     {
       value: "search-engine-optimization",
-      label: "Search Engine Optimization",
+      label: "Search Engine Optimization (SEO)",
     },
     {
       value: "search-engine-marketing",
@@ -210,7 +210,7 @@ export default function ContactSection() {
                         name="email"
                         className="form-input-Nawa w-full text-body-md"
                         id="email-address"
-                        placeholder="john@company.com"
+                        placeholder="name@company.sa"
                         type="email"
                         required
                       />

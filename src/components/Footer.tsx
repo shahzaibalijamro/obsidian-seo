@@ -11,8 +11,7 @@ const footerGroups: { title: string; items: FooterItem[] }[] = [
             { label: "Search Engine Marketing", href: "/services/search-engine-marketing" },
             { label: "Social Media Marketing", href: "/services/social-media-marketing" },
             { label: "Social Media Management", href: "/services/social-media-management" },
-            { label: "Email Marketing" },
-            { label: "Lead Generation" },
+            { label: "Email Marketing", href: "/services/email-marketing" },
             { label: "Content Writing", href: "/services/content-writing" },
             { label: "Content Marketing", href: "/services/content-marketing" },
             { label: "Web Development", href: "/services/web-development" },
@@ -30,34 +29,27 @@ const footerGroups: { title: string; items: FooterItem[] }[] = [
             { label: "Dammam", href: "/locations/dammam" },
             { label: "Makkah", href: "/locations/makkah" },
             { label: "Madinah", href: "/locations/madinah" },
-            { label: "Khobar" },
-            { label: "Jubail" },
-            { label: "Tabuk" },
-            { label: "Taif" },
-            { label: "Abha" },
-            { label: "Buraydah" },
+            { label: "Khobar", href: "/locations/khobar" },
+            { label: "Jubail", href: "/locations/jubail" },
+            { label: "Tabuk", href: "/locations/tabuk" },
+            { label: "Taif", href: "/locations/taif" },
+            { label: "Abha", href: "/locations/abha" },
+            { label: "Buraydah", href: "/locations/buraydah" },
         ],
     },
     {
         title: "Industries",
         items: [
-            { label: "Real Estate" },
-            { label: "Healthcare & Clinics" },
-            { label: "Restaurants & Food & Beverage" },
-            { label: "Retail & E-commerce" },
-            { label: "Hospitality & Hotels" },
-            { label: "Travel & Tourism" },
-            { label: "Automotive" },
-            { label: "Education" },
-            { label: "Beauty, Salons & Spas" },
-            { label: "Legal Services" },
-            { label: "Construction & Engineering" },
-            { label: "Fitness & Gyms" },
-            { label: "Finance & Fintech" },
-            { label: "Logistics & Transportation" },
-            { label: "Professional Services" },
-            { label: "Manufacturing" },
-            { label: "Technology & SaaS" },
+            { label: "Real Estate", href: "/industries/real-estate" },
+            { label: "Healthcare & Clinics", href: "/industries/healthcare-clinics" },
+            { label: "Restaurants & Food & Beverage", href: "/industries/restaurants-food-beverage" },
+            { label: "Retail & E-commerce", href: "/industries/retail-ecommerce" },
+            { label: "Hospitality & Hotels", href: "/industries/hospitality-hotels" },
+            { label: "Travel & Tourism", href: "/industries/travel-tourism" },
+            { label: "Automotive", href: "/industries/automotive" },
+            { label: "Education", href: "/industries/education" },
+            { label: "Legal Services", href: "/industries/legal-services" },
+            { label: "Technology & SaaS", href: "/industries/technology-saas" },
         ],
     },
     {
@@ -66,7 +58,6 @@ const footerGroups: { title: string; items: FooterItem[] }[] = [
             { label: "Blogs", href: "/blogs" },
             { label: "Case Studies", href: "/case-studies" },
             { label: "About Us", href: "/about" },
-            { label: "Career" },
             { label: "Contact Us", href: "/contact" },
         ],
     },
@@ -136,7 +127,7 @@ export default function Footer() {
                         <p className="max-w-md text-center sm:text-start text-sm leading-7 text-on-surface-variant">
                             A digital marketing agency in Saudi Arabia helping businesses grow through search, social media, content, and technology built for the local market.
                         </p>
-                        <p className="mt-1 text-sm hidden sm:block text-on-surface-variant">© {new Date().getFullYear()} Nawa Digital. All Rights Reserved.</p>
+                        <p className="mt-1 text-sm hidden sm:block text-on-surface-variant">© {new Date().getFullYear()} Nawa. All rights reserved.</p>
                     </div>
 
                     <div className="flex items-center text-center sm:items-start sm:text-start flex-col gap-6 lg:items-end lg:text-right">
@@ -160,7 +151,7 @@ export default function Footer() {
                             <Link href="/privacy" className={footerLinkClass}>Privacy Policy</Link>
                             <Link href="/terms" className={footerLinkClass}>Terms of Service</Link>
                         </div>
-                        <p className="mt-1 text-sm sm:hidden text-on-surface-variant">© {new Date().getFullYear()} Nawa Digital. All Rights Reserved.</p>
+                        <p className="mt-1 text-sm sm:hidden text-on-surface-variant">© {new Date().getFullYear()} Nawa. All rights reserved.</p>
                     </div>
                 </div>
             </div>

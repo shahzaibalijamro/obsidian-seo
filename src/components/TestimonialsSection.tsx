@@ -108,12 +108,16 @@ export default function TestimonialsSection({
                         </div>
                     </div>
                     <button
+                        type="button"
+                        aria-label="Previous testimonial"
                         onClick={prev}
                         className="absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-panel flex items-center justify-center text-primary hover:bg-primary/10 transition-colors z-10"
                     >
                         <span className="material-symbols-outlined">chevron_left</span>
                     </button>
                     <button
+                        type="button"
+                        aria-label="Next testimonial"
                         onClick={next}
                         className="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-panel flex items-center justify-center text-primary hover:bg-primary/10 transition-colors z-10"
                     >

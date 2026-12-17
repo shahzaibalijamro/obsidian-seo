@@ -32,7 +32,7 @@ export default function FocusedServicePage({ content }: { content: FocusedServic
                         <p className="mb-4 font-label-md text-sm uppercase tracking-widest text-primary">THE OPPORTUNITY</p>
                         <h2 className="font-display-lg text-headline-lg-mobile text-on-surface sm:text-headline-lg">A practical approach to {content.name.toLowerCase()}</h2>
                     </div>
-                    <div className="space-y-6 font-body-lg text-body-lg text-on-surface-variant">{content.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+                    <div className="space-y-6 font-body-lg text-body-lg text-on-surface-variant leading-relaxed">{content.overview.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
                 </div>
             </section>
 
@@ -44,7 +44,7 @@ export default function FocusedServicePage({ content }: { content: FocusedServic
                         {content.offerings.map((item) => <div key={item.title} className="glass-panel rounded-3xl p-7">
                             <span aria-hidden="true" className="material-symbols-outlined mb-5 block text-3xl text-primary">{item.icon}</span>
                             <h3 className="mb-3 font-headline-md text-xl text-on-surface">{item.title}</h3>
-                            <p className="font-body-md text-on-surface-variant">{item.description}</p>
+                            <p className="font-body-md text-on-surface-variant leading-relaxed">{item.description}</p>
                         </div>)}
                     </div>
                 </div>
@@ -56,7 +56,7 @@ export default function FocusedServicePage({ content }: { content: FocusedServic
                     <h2 className="mb-10 font-display-lg text-headline-lg-mobile text-on-surface sm:text-headline-lg">From first brief to useful results</h2>
                     <div className="grid gap-6 md:grid-cols-3">{content.approach.map((step, index) => <div key={step} className="rounded-3xl border border-line bg-surface-container-low p-7">
                         <span className="mb-6 block font-display-lg text-3xl text-primary">{String(index + 1).padStart(2, "0")}</span>
-                        <p className="font-body-lg text-on-surface">{step}</p>
+                        <p className="font-body-lg text-on-surface leading-relaxed">{step}</p>
                     </div>)}</div>
                 </div>
             </section>

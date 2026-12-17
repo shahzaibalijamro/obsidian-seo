@@ -18,10 +18,12 @@ export default async function BlogsPage() {
   let posts: any[] = [];
   let categories: any[] = [];
   try {
-    posts = (await client.fetch(allPostsQuery)) || [];
-    categories = (await client.fetch(categoriesQuery)) || [];
+    const fetchedPosts = await client.fetch(allPostsQuery);
+    const fetchedCategories = await client.fetch(categoriesQuery);
+    posts = Array.isArray(fetchedPosts) ? fetchedPosts : [];
+    categories = Array.isArray(fetchedCategories) ? fetchedCategories : [];
   } catch (error) {
-    console.warn("Could not fetch posts/categories from Sanity:", error);
+    console.warn("Failed to fetch posts from Sanity:", error);
   }
 
   return (

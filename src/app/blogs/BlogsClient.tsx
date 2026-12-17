@@ -84,16 +84,21 @@ export default function BlogsClient({ categories, initialPosts }: BlogsClientPro
         )}
       </div>
 
-      {/* Pagination - Dummy for now as per original */}
+      {/* Pagination */}
       <div className="flex items-center justify-center gap-4 pt-8 border-t border-line-subtle">
-        <button className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors opacity-50 cursor-not-allowed">
+        <button
+          aria-label="Previous page"
+          className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors opacity-50 cursor-not-allowed"
+        >
           <span className="material-symbols-outlined text-xl">chevron_left</span>
         </button>
         <div className="flex items-center gap-2">
           <button className="w-10 h-10 rounded-full bg-primary/10 text-primary font-label-md flex items-center justify-center border border-primary/20">1</button>
-          <button className="w-10 h-10 rounded-full border border-transparent text-on-surface-variant hover:border-line hover:bg-surface-container font-label-md flex items-center justify-center transition-colors">2</button>
         </div>
-        <button className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors">
+        <button
+          aria-label="Next page"
+          className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors opacity-50 cursor-not-allowed"
+        >
           <span className="material-symbols-outlined text-xl">chevron_right</span>
         </button>
       </div>

@@ -9,7 +9,9 @@ import BackToTop from "@/components/BackToTop";
 
 export default function GlobalLayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const normalizedPath = pathname?.replace(/\/+$/, "") || "/";
   const isAdmin = pathname?.startsWith('/admin');
+  const isContactPage = normalizedPath === '/contact';
 
   if (isAdmin) {
     return <>{children}</>;
@@ -20,7 +22,7 @@ export default function GlobalLayoutWrapper({ children }: { children: React.Reac
       <AmbientBackground />
       <Header />
       {children}
-      <ContactSection />
+      {!isContactPage && <ContactSection />}
       <Footer />
       <BackToTop />
     </>

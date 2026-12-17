@@ -20,9 +20,9 @@ export const revalidate = 60; // Revalidate every 60 seconds
 export async function generateStaticParams() {
   try {
     const posts = await client.fetch(allPostsQuery);
-    return (posts || []).map((post: any) => ({
+    return Array.isArray(posts) ? posts.map((post: any) => ({
       slug: post.slug,
-    }));
+    })) : [];
   } catch (error) {
     console.warn("Could not fetch posts for generateStaticParams:", error);
     return [];
@@ -49,10 +49,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       },
     };
   } catch (error) {
-    return {
-      title: "Insights | Nawa Digital",
-      description: "Nawa Digital Insights & Blog",
-    };
+    console.warn(`Could not fetch metadata for blog with slug "${slug}" from Sanity:`, error);
+    return {};
   }
 }
 
@@ -221,9 +219,10 @@ export default async function SingleBlogPage({ params }: PageProps) {
   let allPosts: any[] = [];
   try {
     blog = await client.fetch(postBySlugQuery, { slug });
-    allPosts = await client.fetch(allPostsQuery) || [];
+    const posts = await client.fetch(allPostsQuery);
+    allPosts = Array.isArray(posts) ? posts : [];
   } catch (error) {
-    console.warn(`Could not fetch blog with slug "${slug}" from Sanity:`, error);
+    console.warn("Failed to fetch blog post from Sanity:", error);
   }
 
   if (!blog) {
